@@ -169,11 +169,11 @@ fbq('track', 'PageView');
     <p id="prizeSub">+ 100% de bônus no 1º depósito. Preencha para liberar seu prêmio:</p>
     <form class="form" id="lead" novalidate>
       <div class="f"><label for="nome">Nome completo</label>
-        <input id="nome" autocomplete="name" placeholder="Seu nome completo"><div class="err" data-for="nome"></div></div>
+        <input id="nome" autocomplete="name" autocapitalize="words" maxlength="120" placeholder="Seu nome completo"><div class="err" data-for="nome"></div></div>
       <div class="f"><label for="email">E-mail</label>
-        <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="seu@email.com"><div class="err" data-for="email"></div></div>
+        <input id="email" type="email" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="254" inputmode="email" autocomplete="email" placeholder="seu@email.com"><div class="err" data-for="email"></div></div>
       <div class="f"><label for="tel">Telefone (WhatsApp)</label>
-        <input id="tel" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(11) 99999-9999" maxlength="15"><div class="err" data-for="tel"></div></div>
+        <input id="tel" type="tel" inputmode="numeric" pattern="[0-9() -]*" autocomplete="tel-national" placeholder="(11) 99999-9999" maxlength="15"><div class="err" data-for="tel"></div></div>
       <button class="btn gold" id="cta" type="submit">Resgatar meus giros</button>
       <div class="terms">Na próxima tela você só cria sua senha. Prêmio válido conforme os termos da plataforma.</div>
     </form>
@@ -216,6 +216,16 @@ fbq('track', 'PageView');
     return '(' + v.slice(0, 2) + ') ' + v.slice(2, 7) + '-' + v.slice(7);
   }
   $('tel').addEventListener('input', function (e) { e.target.value = maskTel(e.target.value); });
+  // Nome: só letras, acentos, apóstrofo e espaço (bloqueia números e símbolos enquanto digita)
+  $('nome').addEventListener('input', function (e) {
+    var v = e.target.value.replace(/[^A-Za-zÀ-ÖØ-öø-ÿ' ]/g, '').replace(/\s{2,}/g, ' ').slice(0, 120);
+    if (v !== e.target.value) e.target.value = v;
+  });
+  // E-mail: sem espaços, minúsculo
+  $('email').addEventListener('input', function (e) {
+    var v = e.target.value.replace(/\s/g, '').toLowerCase().slice(0, 254);
+    if (v !== e.target.value) e.target.value = v;
+  });
   function setErr(id, msg) { $(id).classList.toggle('bad', !!msg); document.querySelector('.err[data-for="' + id + '"]').textContent = msg || ''; }
 
   $('lead').addEventListener('submit', function (e) {
@@ -224,7 +234,7 @@ fbq('track', 'PageView');
     var email = $('email').value.trim().toLowerCase();
     var tel = digits($('tel').value);
     var ok = true;
-    if (!/^[A-Za-zÀ-ÿ' ]{2,}( [A-Za-zÀ-ÿ']{2,})+$/.test(nome)) { setErr('nome', 'Digite nome e sobrenome.'); ok = false; } else setErr('nome');
+    if (!/^[A-Za-zÀ-ÖØ-öø-ÿ']{2,}( [A-Za-zÀ-ÖØ-öø-ÿ']{2,})+$/.test(nome)) { setErr('nome', 'Digite nome e sobrenome.'); ok = false; } else setErr('nome');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { setErr('email', 'E-mail inválido.'); ok = false; } else setErr('email');
     if (!(tel.length === 11 && tel[2] === '9' && +tel.slice(0, 2) >= 11)) { setErr('tel', 'Celular com DDD (11 dígitos).'); ok = false; } else setErr('tel');
     if (!ok) return;
