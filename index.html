@@ -14,16 +14,26 @@ n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
 n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
 document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1368032838662815');
+// Cada presell tem seu pixel, escolhido pelo caminho da URL
+window.__LP = /^\/rake4play(\/|$)/.test(location.pathname) ? 'rake4play' : 'ganhasorte';
+document.documentElement.className = 'lp-' + window.__LP;
+fbq('init', { ganhasorte: '1368032838662815', rake4play: '1124287210480967' }[window.__LP]);
 fbq('track', 'PageView');
 </script>
-<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1368032838662815&ev=PageView&noscript=1"/></noscript>
 
 <style>
   :root{
     --bg:#06140d; --bg2:#0b2417; --green:#22e36b; --green2:#0fa84a; --gold:#ffd24a; --gold2:#f59e0b;
     --text:#f3fff7; --muted:#9fc3ad; --red:#ff3b5c;
+    --glow:rgba(34,227,107,.25); --ray:rgba(34,227,107,.55); --card1:#123a24; --card2:#0a1f14;
+    --btn-top:#7dffad; --btn-ink:#04210f; --btn-edge:#06612a;
   }
+  /* tema Rake4Play (rosa/roxo) */
+  .lp-rake4play{--bg:#12071c; --green:#ff2d95; --green2:#c2185b; --muted:#c9a9d6;
+    --glow:rgba(255,45,149,.28); --ray:rgba(255,45,149,.5); --card1:#2a0f3d; --card2:#160822;
+    --btn-top:#ff8cc6; --btn-ink:#ffffff; --btn-edge:#7a0f45}
+  .lp-rake4play h1{text-shadow:0 3px 0 #3a0a2a,0 0 24px rgba(255,45,149,.6)}
+  .lp-rake4play .btn:not(.gold){text-shadow:0 2px 0 rgba(0,0,0,.25)}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   button,a,input{touch-action:manipulation}
   html,body{margin:0;height:100%}
@@ -31,14 +41,14 @@ fbq('track', 'PageView');
     min-height:100vh;min-height:100dvh;overflow-x:hidden;color:var(--text);
     font-family:"Montserrat",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
     background:
-      radial-gradient(ellipse at 50% 35%,rgba(34,227,107,.25) 0%,transparent 55%),
+      radial-gradient(ellipse at 50% 35%,var(--glow) 0%,transparent 55%),
       radial-gradient(ellipse at 50% 120%,rgba(255,210,74,.18) 0%,transparent 60%),
       var(--bg);
   }
   /* raios girando no fundo */
   .rays{position:fixed;left:50%;top:38%;width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;z-index:0;opacity:.22;
     background:radial-gradient(circle,transparent 0%,var(--bg) 55%),
-      repeating-conic-gradient(from 0deg,rgba(34,227,107,.55) 0deg 7deg,transparent 7deg 18deg);
+      repeating-conic-gradient(from 0deg,var(--ray) 0deg 7deg,transparent 7deg 18deg);
     animation:spinRays 60s linear infinite;pointer-events:none;will-change:transform;contain:strict}
   @keyframes spinRays{to{transform:rotate(360deg)}}
 
@@ -76,12 +86,12 @@ fbq('track', 'PageView');
 
   /* ---- botão ---- */
   .btn{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:64px;border:0;border-radius:16px;cursor:pointer;
-    font-family:inherit;font-size:21px;font-weight:900;letter-spacing:.5px;text-transform:uppercase;color:#04210f;text-decoration:none;overflow:hidden;
-    background:linear-gradient(180deg,#7dffad 0%,var(--green) 40%,var(--green2) 100%);
-    box-shadow:0 6px 0 #06612a,0 12px 30px rgba(34,227,107,.45);animation:pulse 1.3s ease-in-out infinite}
+    font-family:inherit;font-size:21px;font-weight:900;letter-spacing:.5px;text-transform:uppercase;color:var(--btn-ink);text-decoration:none;overflow:hidden;
+    background:linear-gradient(180deg,var(--btn-top) 0%,var(--green) 40%,var(--green2) 100%);
+    box-shadow:0 6px 0 var(--btn-edge),0 12px 30px var(--glow);animation:pulse 1.3s ease-in-out infinite}
   .btn::after{content:"";position:absolute;top:0;left:0;width:40%;height:100%;transform:translateX(-150%) skewX(-20deg);will-change:transform;
     background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);animation:shine 2.2s infinite}
-  .btn:active{animation:none;transform:translateY(4px);box-shadow:0 2px 0 #06612a}
+  .btn:active{animation:none;transform:translateY(4px);box-shadow:0 2px 0 var(--btn-edge)}
   .btn:disabled{animation:none;filter:saturate(.4) brightness(.8);cursor:wait}
   .btn.gold{color:#2a1700;background:linear-gradient(180deg,#fff3b0 0%,var(--gold) 45%,var(--gold2) 100%);box-shadow:0 6px 0 #8a4b00,0 12px 34px rgba(255,210,74,.55)}
   @keyframes pulse{50%{transform:scale(1.04)}}
@@ -94,7 +104,7 @@ fbq('track', 'PageView');
   .modal.show{display:flex}
   @media (max-height:760px){.modal{align-items:flex-start}}
   .card{position:relative;width:100%;max-width:400px;padding:30px 20px 22px;border-radius:22px;text-align:center;
-    background:linear-gradient(180deg,#123a24,#0a1f14);border:2px solid var(--gold);
+    background:linear-gradient(180deg,var(--card1),var(--card2));border:2px solid var(--gold);
     box-shadow:0 0 0 6px rgba(255,210,74,.15),0 0 60px rgba(255,210,74,.45);animation:pop .6s cubic-bezier(.2,1.6,.4,1) both}
   @keyframes pop{0%{transform:scale(.2) rotate(-8deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
   .card .congrats{font-size:15px;font-weight:800;letter-spacing:2px;color:var(--gold)}
@@ -167,14 +177,14 @@ fbq('track', 'PageView');
     <div class="prize" id="prizeTxt">60<small>GIROS GRÁTIS</small></div>
     <p id="prizeSub">+ 100% de bônus no 1º depósito. Preencha para liberar seu prêmio:</p>
     <form class="form" id="lead" novalidate>
-      <div class="f"><label for="nome">Nome completo</label>
+      <div class="f" id="f-nome"><label for="nome">Nome completo</label>
         <input id="nome" autocomplete="name" autocapitalize="words" maxlength="120" placeholder="Seu nome completo"><div class="err" data-for="nome"></div></div>
       <div class="f"><label for="email">E-mail</label>
         <input id="email" type="email" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="254" inputmode="email" autocomplete="email" placeholder="seu@email.com"><div class="err" data-for="email"></div></div>
       <div class="f"><label for="tel">Telefone (WhatsApp)</label>
         <input id="tel" type="tel" inputmode="numeric" pattern="[0-9() -]*" autocomplete="tel-national" placeholder="(11) 99999-9999" maxlength="15"><div class="err" data-for="tel"></div></div>
       <button class="btn gold" id="cta" type="submit">Resgatar meus giros</button>
-      <div class="terms">Na próxima tela você só cria sua senha. Prêmio válido conforme os termos da plataforma.</div>
+      <div class="terms" id="terms">Na próxima tela você só informa o CPF e cria sua senha. Prêmio válido conforme os termos da plataforma.</div>
     </form>
   </div>
 </div>
@@ -182,30 +192,61 @@ fbq('track', 'PageView');
 <script>
 (function () {
   /* =========================== CONFIGURAÇÃO =========================== */
-  var DEST = 'https://ganhasorte.net/?register=true';
+  // Uma entrada por presell. A escolhida depende do caminho (/ ou /rake4play).
+  // fields: campos do formulário. Os dois sites leem da URL: nombre, email e phone (CPF não).
+  // segments: fatias da roleta no sentido horário, começando no topo.
+  // sequence: 1º giro cai em "+1 giro", 2º giro cai no prêmio.
+  var CONFIGS = {
+    ganhasorte: {
+      dest: 'https://ganhasorte.net/?register=true',
+      fields: ['nome', 'email', 'tel'],
+      prizeSub: '+ 100% de bônus no 1º depósito. Preencha para liberar seu prêmio:',
+      segments: [
+        { id:'g60',   big:'60',   small:'GIROS',    color:'#ffd24a', ink:'#3b2500', prize:['60','GIROS GRÁTIS'] },
+        { id:'g20',   big:'20',   small:'GIROS',    color:'#0f7a3c', ink:'#ffffff' },
+        { id:'again', big:'+1',   small:'GIRO',     color:'#14213d', ink:'#ffd24a' },
+        { id:'g40',   big:'40',   small:'GIROS',    color:'#16a34a', ink:'#ffffff' },
+        { id:'cash',  big:'%',    small:'CASHBACK', color:'#7c1d3f', ink:'#ffffff' },
+        { id:'g30',   big:'30',   small:'GIROS',    color:'#0f7a3c', ink:'#ffffff' },
+        { id:'g50',   big:'50',   small:'GIROS',    color:'#16a34a', ink:'#ffffff' },
+        { id:'bonus', big:'100%', small:'BÔNUS',    color:'#14213d', ink:'#ffd24a' }
+      ],
+      sequence: ['again', 'g60']
+    },
+    rake4play: {
+      // Oferta do site: 100% de bônus + 40 giros grátis no 1º depósito. Cadastro sem campo de nome.
+      dest: 'https://rake4play.com/?register=true',
+      fields: ['email', 'tel'],
+      prizeSub: '+ 100% de bônus no 1º depósito. Preencha para liberar seu prêmio:',
+      segments: [
+        { id:'g40',   big:'40',   small:'GIROS',    color:'#ffd24a', ink:'#3b2500', prize:['40','GIROS GRÁTIS'] },
+        { id:'g10',   big:'10',   small:'GIROS',    color:'#7a1150', ink:'#ffffff' },
+        { id:'again', big:'+1',   small:'GIRO',     color:'#2a0f3d', ink:'#ffd24a' },
+        { id:'g20',   big:'20',   small:'GIROS',    color:'#c2185b', ink:'#ffffff' },
+        { id:'cash',  big:'%',    small:'CASHBACK', color:'#4a1a6b', ink:'#ffffff' },
+        { id:'g30',   big:'30',   small:'GIROS',    color:'#7a1150', ink:'#ffffff' },
+        { id:'g15',   big:'15',   small:'GIROS',    color:'#c2185b', ink:'#ffffff' },
+        { id:'bonus', big:'100%', small:'BÔNUS',    color:'#2a0f3d', ink:'#ffd24a' }
+      ],
+      sequence: ['again', 'g40']
+    }
+  };
+  var LP = window.__LP || 'ganhasorte', CFG = CONFIGS[LP];
+  var DEST = CFG.dest, SEGMENTS = CFG.segments, SEQUENCE = CFG.sequence;
+  var STORE_KEY = 'roleta_premio_' + LP;
   var PASSTHROUGH = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','src','sck'];
-
-  // Fatias da roleta (sentido horário, começando no topo).
-  // big = número grande, small = texto embaixo, prize = texto do pop-up de vitória
-  var SEGMENTS = [
-    { id:'g60',   big:'60',   small:'GIROS',     color:'#ffd24a', ink:'#3b2500', prize:['60','GIROS GRÁTIS'] },
-    { id:'g20',   big:'20',   small:'GIROS',     color:'#0f7a3c', ink:'#ffffff' },
-    { id:'again', big:'+1',   small:'GIRO',      color:'#14213d', ink:'#ffd24a' },
-    { id:'g40',   big:'40',   small:'GIROS',     color:'#16a34a', ink:'#ffffff' },
-    { id:'cash',  big:'%',    small:'CASHBACK',  color:'#7c1d3f', ink:'#ffffff' },
-    { id:'g30',   big:'30',   small:'GIROS',     color:'#0f7a3c', ink:'#ffffff' },
-    { id:'g50',   big:'50',   small:'GIROS',     color:'#16a34a', ink:'#ffffff' },
-    { id:'bonus', big:'100%', small:'BÔNUS',     color:'#14213d', ink:'#ffd24a' }
-  ];
-  // Sequência de resultados: 1º giro cai em "gire de novo", 2º giro cai no prêmio.
-  var SEQUENCE = ['again', 'g60'];
   /* ==================================================================== */
 
   var $ = function (id) { return document.getElementById(id); };
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  var USE_NOME = CFG.fields.indexOf('nome') >= 0;
+  if (!USE_NOME) $('f-nome').style.display = 'none';
+  $('prizeSub').textContent = CFG.prizeSub;
+  var prizeSeg = SEGMENTS.filter(function (s) { return s.id === SEQUENCE[SEQUENCE.length - 1]; })[0];
+  if (prizeSeg && prizeSeg.prize) $('prizeTxt').innerHTML = prizeSeg.prize[0] + '<small>' + prizeSeg.prize[1] + '</small>';
+
   // ---------- formulário: valida e envia pré-preenchido ----------
-  // O ganhasorte.net lê da URL: nombre (nome), email e phone. CPF não é aceito.
   var here = new URLSearchParams(location.search);
   var digits = function (v) { return (v || '').replace(/\D/g, ''); };
   function maskTel(v) {
@@ -233,14 +274,14 @@ fbq('track', 'PageView');
     var email = $('email').value.trim().toLowerCase();
     var tel = digits($('tel').value);
     var ok = true;
-    if (!/^[A-Za-zÀ-ÖØ-öø-ÿ']{2,}( [A-Za-zÀ-ÖØ-öø-ÿ']{2,})+$/.test(nome)) { setErr('nome', 'Digite nome e sobrenome.'); ok = false; } else setErr('nome');
+    if (USE_NOME && !/^[A-Za-zÀ-ÖØ-öø-ÿ']{2,}( [A-Za-zÀ-ÖØ-öø-ÿ']{2,})+$/.test(nome)) { setErr('nome', 'Digite nome e sobrenome.'); ok = false; } else setErr('nome');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { setErr('email', 'E-mail inválido.'); ok = false; } else setErr('email');
     if (!(tel.length === 11 && tel[2] === '9' && +tel.slice(0, 2) >= 11)) { setErr('tel', 'Celular com DDD (11 dígitos).'); ok = false; } else setErr('tel');
     if (!ok) return;
 
     var url = new URL(DEST);
     PASSTHROUGH.forEach(function (k) { if (here.get(k)) url.searchParams.set(k, here.get(k)); });
-    url.searchParams.set('nombre', nome);
+    if (USE_NOME) url.searchParams.set('nombre', nome);
     url.searchParams.set('email', email);
     url.searchParams.set('phone', tel);
 
@@ -365,7 +406,7 @@ fbq('track', 'PageView');
     burst(r.left + r.width / 2, r.top + r.height / 2, 160, ['coin', 'bill', 'confetti', 'spark']);
     startRain(6500);
     setTimeout(function () { $('modal').classList.add('show'); burst(innerWidth / 2, innerHeight * .35, 120, ['confetti', 'coin', 'spark']); }, 1100);
-    try { sessionStorage.setItem('roleta_premio', seg.id); } catch (_) {}
+    try { sessionStorage.setItem(STORE_KEY, seg.id); } catch (_) {}
   }
 
   $('spin').addEventListener('click', spin);
@@ -373,7 +414,7 @@ fbq('track', 'PageView');
 
   // Se a pessoa já ganhou nesta sessão, mostra o prêmio direto
   try {
-    var won = sessionStorage.getItem('roleta_premio');
+    var won = sessionStorage.getItem(STORE_KEY);
     if (won) {
       SEGMENTS.forEach(function (s, i) {
         if (s.id === won) { rot = -i * SEG; wheel.style.transform = 'rotate(' + rot + 'deg)';
